@@ -28,7 +28,12 @@ First, make sure that the Docker daemon is running.
 Before you start the application, you first need to start a Postgres docker container:
 
 ```shell
-docker run -d -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:17-alpine
+docker run -d --name cc-postgress -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:17-alpine
+```
+
+Zum Löschen:
+```shell
+docker rm cc-postgres
 ```
 
 Then, you can start the application:
@@ -42,6 +47,11 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ## REST API
 
 You can use `curl` in the command line to send HTTP requests to the REST API.
+
+Checken, ob die App läuft:
+```shell
+curl -I http://localhost:8080
+```
 
 ### POS endpoint
 
@@ -62,9 +72,20 @@ curl http://localhost:8080/api/pos/1 # add valid POS id here
 curl --header "Content-Type: application/json" --request POST --data '{"name":"New Café","description":"Description","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"100","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos
 ```
 
+Für Bäckerei Kohlmann:
+```shell
+curl --header "Content-Type: application/json" --request POST --data '{"name":"Bäckerei Kohlmann GmbH","description":"Lokale Bäckerei mit Lieferdienst und Frühstück","type":"BAKERY","campus":"INF","street":"Im Neuenheimer Feld","houseNumber":"370","postalCode":69120,"city":"Heidelberg"}' http://localhost:8080/api/pos
+```
+
 #### Update POS
 
 Update title and description:
 ```shell
 curl --header "Content-Type: application/json" --request PUT --data '{"id":4,"name":"New coffee","description":"Great croissants","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"95","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos/4 # set correct POS id here and in the body
+```
+
+
+Get Bäckerei Kohlmann POS (id=5):
+```shell
+curl http://localhost:8080/api/pos/5
 ```
