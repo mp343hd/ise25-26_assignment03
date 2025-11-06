@@ -33,6 +33,7 @@ docker run -d --name cc-postgress -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD
 
 Zum Löschen:
 ```shell
+docker stop cc-postgres
 docker rm cc-postgres
 ```
 
